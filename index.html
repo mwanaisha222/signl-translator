@@ -234,10 +234,11 @@
       border-radius: var(--radius);
       overflow: hidden;
       position: relative;
-      aspect-ratio: 16/9;
+      aspect-ratio: 9/16;
       display: flex;
       align-items: center;
       justify-content: center;
+      max-height: 70vh;
     }
 
     #videoPlayer {
@@ -381,11 +382,11 @@
 
     <!-- Quick-try chips -->
     <div class="chips" id="chips">
-      <div class="chip" onclick="quickTry('hello')">hello</div>
-      <div class="chip" onclick="quickTry('thank you')">thank you</div>
-      <div class="chip" onclick="quickTry('help')">help</div>
-      <div class="chip" onclick="quickTry('yes')">yes</div>
-      <div class="chip" onclick="quickTry('hello thank you yes')">hello thank you yes</div>
+      <div class="chip" onclick="quickTry('Let\'s go for a walk')">Let's go for a walk</div>
+      <div class="chip" onclick="quickTry('how was your day')">how was your day</div>
+      <div class="chip" onclick="quickTry('I love you')">I love you</div>
+      <div class="chip" onclick="quickTry('what is your name')">what is your name</div>
+      
     </div>
 
     <div class="divider"></div>
@@ -425,10 +426,10 @@
     // ── 1. Dictionary: phrase/word → video file path ───────────────
     // Add more entries here as you expand your video library.
     const signDictionary = {
-      "hello":     "hello.mp4",
-      "thank you": "thank_you.mp4",
-      "help":      "help.mp4",
-      "yes":       "yes.mp4"
+      "Let's go for a walk":     "videos/1.mp4",
+      "how was your day": "videos/3.mp4",
+      "I love you":      "videos/2.mp4",
+      "what is your name":       "videos/4.mp4"
     };
 
     // ── 2. DOM references ──────────────────────────────────────────
@@ -467,10 +468,10 @@
 
         // Try to match the longest phrase starting at position i
         for (const key of sortedKeys) {
-          const keyWords = key.split(' ');
-          const slice    = words.slice(i, i + keyWords.length).join(' ');
+          const keyWords = key.toLowerCase().split(' ');
+          const slice = words.slice(i, i + keyWords.length).join(' ');
 
-          if (slice === key) {
+          if (slice === keyWords.join(' ')) {
             tokens.push({ label: key, src: signDictionary[key] });
             i += keyWords.length;
             matched = true;
@@ -528,7 +529,7 @@
       const playable = tokens.filter(t => t.src !== null);
 
       if (playable.length === 0) {
-        setStatus('No matching signs found. Try: hello, thank you, help, yes.', 'error');
+        setStatus('No matching signs found.', 'error');
         renderQueue(tokens, -1);
         isPlaying = false;
         return;
